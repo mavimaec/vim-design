@@ -11,7 +11,6 @@ use serde::{Deserialize, Serialize};
 use crate::record::Arrangement;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct TestHouse {
     /// `"0.1"`.
     pub format: String,
@@ -39,7 +38,6 @@ impl TestHouse {
 
 /// One diagnostic a checker must give.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Expected {
     /// The test it answers; absent for a structural finding or a stair
     /// side.
@@ -64,14 +62,12 @@ pub struct Expected {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Point {
     pub x: i64,
     pub y: i64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Geometry {
     /// Ground first.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -84,7 +80,6 @@ pub struct Geometry {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct GeometryStorey {
     pub name: String,
     /// Top of this storey's floor above the ground storey's.
@@ -102,7 +97,6 @@ pub struct GeometryStorey {
 
 /// A room: a closed polygon, corners in order.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Room {
     pub name: String,
     /// A room kind, or `"stair"` / `"stair_well"` for a stair's part.
@@ -116,7 +110,6 @@ pub struct Room {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Void {
     /// The room below it, `"ground.living"`.
     pub open_below: String,
@@ -129,7 +122,6 @@ pub struct Void {
 
 /// A door, a window or a gap (no leaf).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Opening {
     pub id: String,
     /// `"door"`, `"window"` or `"gap"`.
@@ -146,7 +138,6 @@ pub struct Opening {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct GeometryStair {
     pub name: String,
     /// `"straight"` or `"half_turn"`.
@@ -162,7 +153,6 @@ pub struct GeometryStair {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Beam {
     pub name: String,
     pub storey: String,

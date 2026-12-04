@@ -84,6 +84,20 @@ fn answer(test: &Test, m: &Model) -> Diagnostic {
     if !missing.is_empty() {
         return result(test, false, Some(".unresolved"), missing, None);
     }
+    if test
+        .op
+        .as_deref()
+        .is_some_and(|op| !vocabulary::OPS.contains(&op))
+    {
+        // an operator the checker does not know: it cannot answer
+        return result(
+            test,
+            false,
+            Some(".unsupported"),
+            sorted(&test.subjects),
+            None,
+        );
+    }
     match test.function.as_str() {
         "reachable" => reachable(test, m),
         "area" => measure(test, m, |_, r| geometry::area(r.outline)),
@@ -122,7 +136,19 @@ fn reachable(test: &Test, m: &Model) -> Diagnostic {
     }
 }
 
+/// A measure of each subject room. A subject that is not a room (the
+/// entrance, `all_rooms`) cannot be measured: the test answers
+/// `<function>.unresolved` with those subjects, never a pass.
 fn measure(test: &Test, m: &Model, measure: impl Fn(&Model, &RoomView) -> i64) -> Diagnostic {
+    let not_rooms: Vec<&str> = test
+        .subjects
+        .iter()
+        .map(String::as_str)
+        .filter(|s| m.room(s).is_none())
+        .collect();
+    if !not_rooms.is_empty() {
+        return result(test, false, Some(".unresolved"), sorted(&not_rooms), None);
+    }
     let rooms: Vec<&RoomView> = test.subjects.iter().filter_map(|s| m.room(s)).collect();
     let failed: Vec<&str> = rooms
         .iter()
@@ -420,8 +446,8 @@ fn unresolved(test: &Test, m: &Model) -> Vec<String> {
     sorted(&bad)
 }
 
-/// True when `value op limit` holds, or there is no limit. An absent or
-/// unknown operator reads as `>=`.
+/// True when `value op limit` holds, or there is no limit. An absent
+/// operator reads as `>=`; an unknown one never gets here (`answer`).
 fn compare(value: i64, op: Option<&str>, limit: Option<i64>) -> bool {
     let Some(limit) = limit else {
         return true;
@@ -523,7 +549,9 @@ impl<'a> Model<'a> {
         }
     }
 
-    /// Every room in the geometry's order.
+    /// Every room in the geometry's order. Each goes through `index`, so
+    /// a name used twice on a storey yields its later room twice, as the
+    /// C# checker's dictionary does.
     fn rooms(&self) -> impl Iterator<Item = &RoomView<'a>> {
         self.views.iter().filter_map(|v| self.room(&v.reference))
     }
@@ -778,5 +806,66 @@ impl Default for Node<'_> {
             via: None,
             done: false,
         }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::expect_used)]
+mod tests {
+    use super::*;
+
+    /// One storey with one 4000 x 3000 room, `ground.bed`.
+    fn one_room() -> Geometry {
+        serde_json::from_str(
+            r#"{ "storeys": [ { "name": "ground", "elevation_mm": 0, "height_mm": 2700,
+                 "rooms": [ { "name": "bed", "kind": "bedroom", "outline": [
+                   { "x": 0, "y": 0 }, { "x": 4000, "y": 0 },
+                   { "x": 4000, "y": 3000 }, { "x": 0, "y": 3000 } ] } ] } ] }"#,
+        )
+        .expect("a geometry")
+    }
+
+    fn test(function: &str, subjects: &[&str], op: &str, limit: i64) -> Test {
+        Test {
+            id: "t1".to_owned(),
+            function: function.to_owned(),
+            subjects: subjects.iter().map(|s| (*s).to_owned()).collect(),
+            op: Some(op.to_owned()),
+            limit: Some(limit),
+            side: None,
+            item: None,
+        }
+    }
+
+    #[test]
+    fn a_measured_test_on_a_room_measures_it() {
+        let d = run_test(&test("area", &["ground.bed"], ">=", 9_000_000), &one_room());
+        assert_eq!(d.verdict, Verdict::Pass);
+        assert_eq!(d.code, "area.met");
+        assert_eq!(d.measured, Some(12_000_000));
+    }
+
+    #[test]
+    fn a_measured_test_on_something_that_is_not_a_room_is_unresolved_never_a_pass() {
+        for function in ["area", "width", "clear_height"] {
+            for subject in [ENTRANCE, ALL_ROOMS] {
+                let d = run_test(
+                    &test(function, &[subject, "ground.bed"], ">=", 0),
+                    &one_room(),
+                );
+                assert_eq!(d.verdict, Verdict::Fail, "{function}({subject})");
+                assert_eq!(d.code, format!("{function}.unresolved"));
+                assert_eq!(d.subjects, vec![subject.to_owned()]);
+                assert_eq!(d.measured, None);
+            }
+        }
+    }
+
+    #[test]
+    fn an_unknown_operator_is_refused() {
+        let d = run_test(&test("width", &["ground.bed"], "=>", 900), &one_room());
+        assert_eq!(d.verdict, Verdict::Fail);
+        assert_eq!(d.code, "width.unsupported");
+        assert_eq!(d.subjects, vec!["ground.bed".to_owned()]);
     }
 }

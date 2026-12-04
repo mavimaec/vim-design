@@ -37,6 +37,10 @@ pub const REQUIRED_RELATIONS: [&str; 5] = [
     "shares_wet_wall",
 ];
 
+/// The operators a measured test may use. A test with no operator
+/// reads as `>=`.
+pub const OPS: [&str; 5] = ["<=", "<", ">=", ">", "=="];
+
 /// Scored relations: preferences.
 pub const SCORED_RELATIONS: [&str; 2] = ["near", "over"];
 

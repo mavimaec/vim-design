@@ -8,9 +8,9 @@
 //! openings, voids, stairs) and report stable codes such as
 //! `width.missed`, never sentences.
 //!
-//! This crate is a port of TERRA's C# twin (`Terra.State.Arrangements`
-//! and `Terra.Rules.Arrangements` in terra-engine). Both read the same
-//! conformance houses, copied unchanged into `conformance/terra/`, and
+//! This crate is a port of TERRA's C# implementation of the record and
+//! its checker. Both read the same conformance houses, copied unchanged
+//! into `conformance/terra/`, and
 //! must give the same diagnostics on them: the same verdict, code and
 //! subjects, and a measured value within the house's tolerance. The
 //! conventions the expected values follow are in
@@ -20,6 +20,10 @@
 //! areas), x east and y north. Closed sets (sides, part kinds, test
 //! functions) stay strings, as in the C# record, so that a token outside
 //! the vocabulary still parses and the structural check can name it.
+//!
+//! A reader accepts JSON members it does not know, as the C# reader
+//! does, so a newer file still loads; the conformance test checks that
+//! every member of every house is read back.
 //!
 //! Everything here is a pure function of its input. Nothing panics: a
 //! malformed house is a parse error, and a name that points at nothing

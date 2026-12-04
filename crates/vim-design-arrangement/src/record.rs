@@ -2,13 +2,13 @@
 //! with no coordinate anywhere.
 //!
 //! JSON members are snake_case, an empty list is left out, and an absent
-//! optional member is left out rather than written as `null`.
+//! optional member is left out rather than written as `null`. A member
+//! the record does not know is ignored on reading.
 
 use serde::{Deserialize, Serialize};
 
 /// The arrangement of one building.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Arrangement {
     /// The format this record follows, `"0.1"`.
     pub format: String,
@@ -41,7 +41,6 @@ impl Arrangement {
 
 /// The plot's sides as compass directions.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Site {
     /// Selects the rule set, `"UA"` or `"CA"`.
     pub country: String,
@@ -52,7 +51,6 @@ pub struct Site {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Storey {
     /// `"ground"`, `"upper"`: the name references use.
     pub name: String,
@@ -63,7 +61,6 @@ pub struct Storey {
 /// `split` its `order` and `parts`, a `stair` or an `open_below` its
 /// `ref` (a stair's name, or the room below: `"ground.living"`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Part {
     /// One of [`crate::vocabulary::PART_KINDS`].
     pub kind: String,
@@ -98,7 +95,6 @@ impl Part {
 
 /// `Kind(name, target)`: `Bedroom(bed_1, 14m2)`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct RoomSpec {
     /// From the rooms package's extendable list of kinds.
     pub kind: String,
@@ -116,7 +112,6 @@ pub struct RoomSpec {
 
 /// `Stair { foot: ground.hall, head: upper.landing }`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Stair {
     pub name: String,
     /// A room reference, `"ground.hall"`.
@@ -132,7 +127,6 @@ pub struct Stair {
 /// `[ground.living]`, side `west`. A subject is a room reference, a
 /// stair's name, or a site side (`"site.septic"`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Relation {
     pub kind: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -145,7 +139,6 @@ pub struct Relation {
 /// One `expect(...)`: a function from the closed list over subjects, an
 /// operator and a limit.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct Test {
     /// Names the test for a diagnostic: `"t1"`.
     pub id: String,
@@ -168,7 +161,6 @@ pub struct Test {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
 pub struct ItemSize {
     pub name: String,
     pub width_mm: i64,
