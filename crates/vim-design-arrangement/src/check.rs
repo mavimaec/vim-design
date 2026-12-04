@@ -54,9 +54,53 @@ pub struct Diagnostic {
     pub measured: Option<i64>,
 }
 
+impl std::fmt::Display for Verdict {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl std::fmt::Display for Diagnostic {
+    /// One line: `fail t3 area.missed [upper.bed_2] measured 15000000`.
+    /// A structural finding or a stair side shows `-` for its test.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{} {} {} [{}]",
+            self.verdict,
+            self.test.as_deref().unwrap_or("-"),
+            self.code,
+            self.subjects.join(", ")
+        )?;
+        if let Some(measured) = self.measured {
+            write!(f, " measured {measured}")?;
+        }
+        Ok(())
+    }
+}
+
 /// Everything a house's `expected` pins, in its order: every test, then
 /// the structural findings (each a fail with no test), then the stair
 /// sides.
+///
+/// ```
+/// use vim_design_arrangement::{TestHouse, diagnostics};
+///
+/// let text = include_str!(concat!(
+///     env!("CARGO_MANIFEST_DIR"),
+///     "/conformance/terra/houses/family-house.json"
+/// ));
+/// let house = TestHouse::from_json(text)?;
+/// let found = diagnostics(&house.arrangement, &house.geometry);
+///
+/// // Each diagnostic lines up with the house's expected entry.
+/// assert_eq!(found.len(), house.expected.len());
+/// for (got, want) in found.iter().zip(&house.expected) {
+///     assert_eq!(got.code, want.code);
+///     assert_eq!(got.verdict.as_str(), want.verdict);
+/// }
+/// # Ok::<(), serde_json::Error>(())
+/// ```
 pub fn diagnostics(arrangement: &Arrangement, geometry: &Geometry) -> Vec<Diagnostic> {
     let mut found = run_tests(arrangement, geometry);
     found.extend(structure(arrangement));
