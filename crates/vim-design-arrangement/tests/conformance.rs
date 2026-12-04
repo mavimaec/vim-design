@@ -53,13 +53,20 @@ fn disagreements(house: &TestHouse, got: &[Diagnostic]) -> Vec<String> {
             found.push(format!("{at}: answers test {:?}", got.test));
         }
         if want.verdict != got.verdict.as_str() {
-            found.push(format!("{at}: verdict {}, expected {}", got.verdict.as_str(), want.verdict));
+            found.push(format!(
+                "{at}: verdict {}, expected {}",
+                got.verdict.as_str(),
+                want.verdict
+            ));
         }
         if want.code != got.code {
             found.push(format!("{at}: code {}, expected {}", got.code, want.code));
         }
         if want.subjects != got.subjects {
-            found.push(format!("{at}: subjects {:?}, expected {:?}", got.subjects, want.subjects));
+            found.push(format!(
+                "{at}: subjects {:?}, expected {:?}",
+                got.subjects, want.subjects
+            ));
         }
         if let Some(measured) = want.measured {
             let tolerance = want.tolerance.unwrap_or(0);
@@ -86,11 +93,17 @@ fn the_conformance_set_is_there() {
 fn every_house_is_named_for_its_file_and_follows_format_0_1() {
     for path in house_files() {
         let (_, house) = load(&path);
-        let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or_default();
+        let stem = path
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .unwrap_or_default();
         assert_eq!(house.name, stem, "{}", path.display());
         assert_eq!(house.format, vocabulary::FORMAT, "{stem}");
         assert_eq!(house.arrangement.format, vocabulary::FORMAT, "{stem}");
-        assert!(!house.expected.is_empty(), "{stem}: no expected diagnostics");
+        assert!(
+            !house.expected.is_empty(),
+            "{stem}: no expected diagnostics"
+        );
     }
 }
 
@@ -129,5 +142,22 @@ fn the_checker_agrees_with_every_house() {
         files.len(),
         failures.join("\n")
     );
-    println!("conformance: {} of {} houses agree", files.len(), files.len());
+    println!(
+        "conformance: {} of {} houses agree",
+        files.len(),
+        files.len()
+    );
+}
+
+#[test]
+fn a_changed_expectation_is_a_disagreement() {
+    let path = houses_dir().join("family-house.json");
+    let (_, mut house) = load(&path);
+    let got = diagnostics(&house.arrangement, &house.geometry);
+    assert!(disagreements(&house, &got).is_empty());
+
+    let first = house.expected.first_mut().expect("an expected entry");
+    first.code = "reachable.missed".to_owned();
+    first.subjects.pop();
+    assert_eq!(disagreements(&house, &got).len(), 2);
 }

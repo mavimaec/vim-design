@@ -29,8 +29,13 @@ pub const SIDES: [&str; 4] = ["north", "east", "south", "west"];
 pub const MAX_SPLIT_DEPTH: usize = 3;
 
 /// Required relations: kept, or the tool refuses.
-pub const REQUIRED_RELATIONS: [&str; 5] =
-    ["entrance", "opens_into", "open_to", "faces", "shares_wet_wall"];
+pub const REQUIRED_RELATIONS: [&str; 5] = [
+    "entrance",
+    "opens_into",
+    "open_to",
+    "faces",
+    "shares_wet_wall",
+];
 
 /// Scored relations: preferences.
 pub const SCORED_RELATIONS: [&str; 2] = ["near", "over"];

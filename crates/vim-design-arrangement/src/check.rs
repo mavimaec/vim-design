@@ -95,7 +95,13 @@ fn answer(test: &Test, m: &Model) -> Diagnostic {
         // passes by construction in 0.1: the real rule is not decided
         "supported" => result(test, true, None, sorted(&test.subjects), None),
         "protected_way_out" => protected_way_out(test, m),
-        _ => result(test, false, Some(".unsupported"), sorted(&test.subjects), None),
+        _ => result(
+            test,
+            false,
+            Some(".unsupported"),
+            sorted(&test.subjects),
+            None,
+        ),
     }
 }
 
@@ -140,7 +146,8 @@ fn fits(test: &Test, m: &Model) -> Diagnostic {
                 .map(|r| geometry::box_sides(r.outline))
                 .unwrap_or_default();
             test.item.as_ref().is_none_or(|item| {
-                item.width_mm.min(item.length_mm) > short || item.width_mm.max(item.length_mm) > long
+                item.width_mm.min(item.length_mm) > short
+                    || item.width_mm.max(item.length_mm) > long
             })
         })
         .map(String::as_str)
@@ -153,9 +160,9 @@ fn windows_face(test: &Test, m: &Model) -> Diagnostic {
         .subjects
         .iter()
         .filter(|s| {
-            !m.openings.iter().any(|o| {
-                o.kind == "window" && o.between.contains(s) && o.faces == test.side
-            })
+            !m.openings
+                .iter()
+                .any(|o| o.kind == "window" && o.between.contains(s) && o.faces == test.side)
         })
         .map(String::as_str)
         .collect();
@@ -193,7 +200,10 @@ fn protected_way_out(test: &Test, m: &Model) -> Diagnostic {
             let (Some(room), Some(route)) = (m.room(subject), m.route(subject)) else {
                 return true;
             };
-            let voids = m.storey(room.storey).map(|s| s.voids.as_slice()).unwrap_or_default();
+            let voids = m
+                .storey(room.storey)
+                .map(|s| s.voids.as_slice())
+                .unwrap_or_default();
             // the rooms of the subject's storey the way out walks
             // through, the subject included
             let mut walked: Vec<&str> = route.rooms;
@@ -205,9 +215,9 @@ fn protected_way_out(test: &Test, m: &Model) -> Diagnostic {
                 .filter_map(|r| m.room(r))
                 .filter(|r| r.storey == room.storey)
                 .any(|r| {
-                    voids
-                        .iter()
-                        .any(|v| v.protected != Some(true) && geometry::abuts(r.outline, &v.outline))
+                    voids.iter().any(|v| {
+                        v.protected != Some(true) && geometry::abuts(r.outline, &v.outline)
+                    })
                 })
         })
         .collect();
@@ -264,7 +274,12 @@ pub fn structure(a: &Arrangement) -> Vec<Diagnostic> {
     let rooms: BTreeSet<String> = a
         .storeys
         .iter()
-        .flat_map(|s| s.plan.room_names().into_iter().map(move |n| format!("{}.{n}", s.name)))
+        .flat_map(|s| {
+            s.plan
+                .room_names()
+                .into_iter()
+                .map(move |n| format!("{}.{n}", s.name))
+        })
         .collect();
     let is_stair = |name: &str| a.stairs.iter().any(|s| s.name == name);
 
@@ -301,7 +316,10 @@ pub fn structure(a: &Arrangement) -> Vec<Diagnostic> {
                 && let Some(flight) = room.under_flight.as_deref()
                 && !is_stair(flight)
             {
-                add("stair.unresolved", &[&format!("{}.{}", storey.name, room.name), flight]);
+                add(
+                    "stair.unresolved",
+                    &[&format!("{}.{}", storey.name, room.name), flight],
+                );
             }
         }
     }
@@ -323,10 +341,9 @@ pub fn structure(a: &Arrangement) -> Vec<Diagnostic> {
                 .iter()
                 .find(|s| s.name == storey_name)
                 .is_some_and(|s| {
-                    s.plan
-                        .walk()
-                        .iter()
-                        .any(|p| p.kind == STAIR && p.reference.as_deref() == Some(stair.name.as_str()))
+                    s.plan.walk().iter().any(|p| {
+                        p.kind == STAIR && p.reference.as_deref() == Some(stair.name.as_str())
+                    })
                 });
             if !in_tree {
                 add("stair.missing_in_tree", &[&stair.name, storey_name]);
@@ -358,7 +375,9 @@ fn resolves(a: &Arrangement, rooms: &BTreeSet<String>, subject: &str) -> bool {
         || a.stairs.iter().any(|s| s.name == subject)
         || subject == "site.street"
         || subject == "site.septic"
-        || subject.strip_prefix("site.").is_some_and(vocabulary::is_side)
+        || subject
+            .strip_prefix("site.")
+            .is_some_and(vocabulary::is_side)
 }
 
 fn depth(p: &Part) -> usize {
@@ -506,9 +525,7 @@ impl<'a> Model<'a> {
 
     /// Every room in the geometry's order.
     fn rooms(&self) -> impl Iterator<Item = &RoomView<'a>> {
-        self.views
-            .iter()
-            .filter_map(|v| self.room(&v.reference))
+        self.views.iter().filter_map(|v| self.room(&v.reference))
     }
 
     fn room(&self, reference: &str) -> Option<&RoomView<'a>> {
@@ -574,16 +591,18 @@ impl<'a> Model<'a> {
             .iter()
             .filter(|s| s.elevation_mm > own.elevation_mm)
             .filter(|s| {
-                s.voids
-                    .iter()
-                    .any(|v| v.open_below.starts_with(&below) && geometry::contains(&v.outline, centre))
+                s.voids.iter().any(|v| {
+                    v.open_below.starts_with(&below) && geometry::contains(&v.outline, centre)
+                })
             })
             // the lowest; on a tie the first, in the geometry's order
             .fold(None, |low: Option<&GeometryStorey>, s| match low {
                 Some(l) if l.elevation_mm <= s.elevation_mm => Some(l),
                 _ => Some(s),
             })
-            .map_or(own.height_mm, |open| open.elevation_mm + open.height_mm - own.elevation_mm)
+            .map_or(own.height_mm, |open| {
+                open.elevation_mm + open.height_mm - own.elevation_mm
+            })
     }
 
     /// The rooms reachable from the entrance over doors, gaps and

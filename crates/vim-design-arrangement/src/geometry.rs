@@ -8,9 +8,7 @@ use crate::house::Point;
 
 /// The outline's area (shoelace), in mm².
 pub fn area(outline: &[Point]) -> i64 {
-    let twice: i64 = edges(outline)
-        .map(|(a, b)| a.x * b.y - b.x * a.y)
-        .sum();
+    let twice: i64 = edges(outline).map(|(a, b)| a.x * b.y - b.x * a.y).sum();
     twice.abs() / 2
 }
 
