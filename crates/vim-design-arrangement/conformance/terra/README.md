@@ -4,9 +4,7 @@ Test houses for the arrangement record (format 0.1): a small description of a ho
 relations between rooms, and tests such as "this room is at least 14 m2"). A house is one JSON file in `houses/`:
 an arrangement, a small geometry model of its own, and the diagnostics a checker must give on it. Any
 implementation of the checks reads the same files. To conform, copy this directory **unchanged**, read each file
-with a stock JSON parser and compare your own diagnostics with `expected`. The geometry is only the facts the checks
-read.
-facts the checks read.
+with a stock JSON parser and compare your own diagnostics with `expected`.
 
 ## A house file
 
@@ -33,7 +31,7 @@ findings of the arrangement, then the stair sides):
 2. `code` is equal. A test's code is `<function>.met` or `<function>.missed`, for example `width.missed`; or, on a
    fail only, `<function>.unresolved` (a subject names a room the house does not have; the subjects are the names
    not found) or `<function>.unsupported` (the function is on the format's list but has no check: `fall`, `depth`,
-   `distance`; the subjects are the test's, sorted). A structural finding has no test and a code such as
+   `distance`; or the test's `op` is outside the five of "Operators" below; the subjects are the test's, sorted). A structural finding has no test and a code such as
    `test.unresolved` (subjects: the test and the name), `stair.side_unresolved` or `split.too_deep`; a stair side is
    `stair_side.met`, `stair_side.missed` or `stair_side.unresolved`, subject the stair;
 3. `subjects` are equal as lists. They are sorted ordinally. On a pass they are the rooms the test measured; on a fail
@@ -73,7 +71,7 @@ follows them.
   the stair's foot opening joins no room of kind `stair`: the checker cannot find a room to measure. A side token
   outside the vocabulary (`north`, `south`, `east`, `west`) is reported **once**, by the structural check as
   `stair.side_unresolved`; the geometry check does not ask it, so it adds no `stair_side` entry.
-- **Under a flight**: a room whose `RoomSpec.UnderFlight` names a declared stair is a room of its own; nothing is open
+- **Under a flight**: a room whose `under_flight` names a declared stair is a room of its own; nothing is open
   below the flight, so the space beneath it is measured like any other, except its **clear height**: it is the
   room's `ceiling_mm`, the height of the flight's underside over the room's lower edge, measured from the storey's own floor (never an absolute height), when the house states one.
   Its outline lies inside the plan of the flight's room (the two share plan area; one is the flight above, one the
@@ -82,7 +80,9 @@ follows them.
   (`entrance`, `all_rooms`) and `walk` (`entrance` and a target room) take them. A test of `area`, `width` or
   `clear_height` that names a subject that is not a room has nothing to measure there: it answers
   `<function>.unresolved` whose subjects are only the names that are not rooms, sorted, and measures nothing. It never
-  passes and never errors. (The other functions are not specified for such a name.)
+  passes and never errors. The structural `test.unresolved` finding counts these two names as resolved and adds no
+  entry for them, because the test's own `<function>.unresolved` already answers it. (The other functions are not
+  specified for such a name.)
 - **Operators**: `op` is one of `<=`, `<`, `>=`, `>`, `==`; a test with no `op` reads as `>=`. Any other `op` makes the
   checker unable to answer: `<function>.unsupported`, subjects as the test lists them, sorted. This is checked after
   the subjects resolve, for every function.

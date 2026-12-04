@@ -645,5 +645,5 @@
       "note": "The stair declares side south. House frame: x grows east, y grows north, so south is the minimum y. Its room, ground.stair, spans y 0-3000; the storey's rooms span y 0-6000, so its minimum y 0 equals the storey's minimum y 0 and it reaches the south edge (it would not reach the north edge, y 6000). Derived by hand."
     }
   ],
-  "source": "Written for the conformance set (space under a flight, the spelling under_flight is this house's): the store inside the flight's plan, clear height under the flight; expected derived by hand. ground elevation 450 and upper 3450 (differences unchanged); stair side south."
+  "source": "Written for the conformance set (space under a flight, the spelling under_flight is this house's): the store inside the flight's plan, clear height under the flight; expected derived by hand. Ground elevation 450 and upper 3450 (differences unchanged); stair side south."
 }
