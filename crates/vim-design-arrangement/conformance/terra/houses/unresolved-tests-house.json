@@ -1,0 +1,847 @@
+{
+  "format": "0.1",
+  "name": "unresolved-tests-house",
+  "description": "One test on a room the house does not have for each function that can say so: every one answers <function>.unresolved with the missing name, and the arrangement answers test.unresolved for each.",
+  "arrangement": {
+    "format": "0.1",
+    "version": 0,
+    "site": {
+      "country": "UA",
+      "street": "south",
+      "septic": "east"
+    },
+    "storeys": [
+      {
+        "name": "ground",
+        "plan": {
+          "kind": "split",
+          "order": "west_to_east",
+          "parts": [
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "living",
+                    "name": "living",
+                    "target_mm2": 40000000
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "hall",
+                    "name": "hall"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "kitchen",
+                    "name": "kitchen",
+                    "target_mm2": 9000000
+                  }
+                },
+                {
+                  "kind": "stair",
+                  "ref": "stair"
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "utility",
+                    "name": "utility",
+                    "target_mm2": 9000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "upper",
+        "plan": {
+          "kind": "split",
+          "order": "west_to_east",
+          "parts": [
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "open_below",
+                  "ref": "ground.living"
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "landing",
+                    "name": "landing"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_1",
+                    "target_mm2": 9000000
+                  }
+                },
+                {
+                  "kind": "stair",
+                  "ref": "stair"
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_2",
+                    "target_mm2": 9000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "stairs": [
+      {
+        "name": "stair",
+        "foot": "ground.hall",
+        "head": "upper.landing"
+      }
+    ],
+    "relations": [
+      {
+        "kind": "entrance",
+        "subjects": [
+          "ground.hall"
+        ],
+        "side": "site.street"
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "upper.landing",
+          "ground.living"
+        ]
+      },
+      {
+        "kind": "opens_into",
+        "subjects": [
+          "ground.kitchen",
+          "ground.utility"
+        ]
+      },
+      {
+        "kind": "faces",
+        "subjects": [
+          "ground.living"
+        ],
+        "side": "south"
+      }
+    ],
+    "tests": [
+      {
+        "id": "t1",
+        "function": "reachable",
+        "subjects": [
+          "entrance",
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t2",
+        "function": "width",
+        "subjects": [
+          "ground.ghost"
+        ],
+        "op": ">=",
+        "limit": 1000
+      },
+      {
+        "id": "t3",
+        "function": "fits",
+        "subjects": [
+          "ground.ghost"
+        ],
+        "item": {
+          "name": "bed",
+          "width_mm": 1600,
+          "length_mm": 2000
+        }
+      },
+      {
+        "id": "t4",
+        "function": "windows_face",
+        "subjects": [
+          "ground.ghost"
+        ],
+        "side": "south"
+      },
+      {
+        "id": "t5",
+        "function": "walk",
+        "subjects": [
+          "entrance",
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t6",
+        "function": "supported",
+        "subjects": [
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t7",
+        "function": "fall",
+        "subjects": [
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t8",
+        "function": "depth",
+        "subjects": [
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t9",
+        "function": "distance",
+        "subjects": [
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t10",
+        "function": "clear_height",
+        "subjects": [
+          "ground.ghost"
+        ]
+      },
+      {
+        "id": "t11",
+        "function": "protected_way_out",
+        "subjects": [
+          "ground.ghost"
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "storeys": [
+      {
+        "name": "ground",
+        "elevation_mm": 0,
+        "height_mm": 2700,
+        "rooms": [
+          {
+            "name": "living",
+            "kind": "living",
+            "outline": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 9000
+              },
+              {
+                "x": 0,
+                "y": 9000
+              }
+            ]
+          },
+          {
+            "name": "hall",
+            "kind": "hall",
+            "outline": [
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 9000
+              },
+              {
+                "x": 5000,
+                "y": 9000
+              }
+            ]
+          },
+          {
+            "name": "kitchen",
+            "kind": "kitchen",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 6200,
+                "y": 3000
+              }
+            ]
+          },
+          {
+            "name": "stair",
+            "kind": "stair",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 6000
+              },
+              {
+                "x": 6200,
+                "y": 6000
+              }
+            ]
+          },
+          {
+            "name": "utility",
+            "kind": "utility",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 6000
+              },
+              {
+                "x": 9200,
+                "y": 6000
+              },
+              {
+                "x": 9200,
+                "y": 9000
+              },
+              {
+                "x": 6200,
+                "y": 9000
+              }
+            ]
+          }
+        ],
+        "openings": [
+          {
+            "id": "entrance",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "outside"
+            ],
+            "at": {
+              "x": 5600,
+              "y": 0
+            },
+            "width_mm": 1000,
+            "faces": "south"
+          },
+          {
+            "id": "d_living",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.living"
+            ],
+            "at": {
+              "x": 5000,
+              "y": 4500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_kitchen",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.kitchen"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 1500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "foot",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.stair"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 4500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_utility",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.utility"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 7500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "w_living",
+            "kind": "window",
+            "between": [
+              "ground.living"
+            ],
+            "at": {
+              "x": 2500,
+              "y": 0
+            },
+            "width_mm": 2000,
+            "faces": "south"
+          }
+        ]
+      },
+      {
+        "name": "upper",
+        "elevation_mm": 3000,
+        "height_mm": 2700,
+        "rooms": [
+          {
+            "name": "landing",
+            "kind": "landing",
+            "outline": [
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 9000
+              },
+              {
+                "x": 5000,
+                "y": 9000
+              }
+            ]
+          },
+          {
+            "name": "bed_1",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 6200,
+                "y": 3000
+              }
+            ]
+          },
+          {
+            "name": "stair",
+            "kind": "stair_well",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 6000
+              },
+              {
+                "x": 6200,
+                "y": 6000
+              }
+            ]
+          },
+          {
+            "name": "bed_2",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 6000
+              },
+              {
+                "x": 9200,
+                "y": 6000
+              },
+              {
+                "x": 9200,
+                "y": 9000
+              },
+              {
+                "x": 6200,
+                "y": 9000
+              }
+            ]
+          }
+        ],
+        "voids": [
+          {
+            "open_below": "ground.living",
+            "outline": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 9000
+              },
+              {
+                "x": 0,
+                "y": 9000
+              }
+            ],
+            "protected": true
+          }
+        ],
+        "openings": [
+          {
+            "id": "head",
+            "kind": "gap",
+            "between": [
+              "upper.stair",
+              "upper.landing"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 4500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bed_1",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bed_1"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 1500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bed_2",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bed_2"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 7500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "g_landing_void",
+            "kind": "gap",
+            "between": [
+              "upper.landing"
+            ],
+            "at": {
+              "x": 5000,
+              "y": 4500
+            },
+            "width_mm": 9000
+          }
+        ]
+      }
+    ],
+    "stairs": [
+      {
+        "name": "stair",
+        "shape": "straight",
+        "open": false,
+        "foot_opening": "foot",
+        "head_opening": "head",
+        "walk_mm": 5200
+      }
+    ]
+  },
+  "expected": [
+    {
+      "test": "t1",
+      "verdict": "fail",
+      "code": "reachable.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so reachable names it and measures nothing; the entrance is never unresolved."
+    },
+    {
+      "test": "t2",
+      "verdict": "fail",
+      "code": "width.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so width names it and measures nothing."
+    },
+    {
+      "test": "t3",
+      "verdict": "fail",
+      "code": "fits.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so fits names it and measures nothing."
+    },
+    {
+      "test": "t4",
+      "verdict": "fail",
+      "code": "windows_face.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so windows_face names it and measures nothing."
+    },
+    {
+      "test": "t5",
+      "verdict": "fail",
+      "code": "walk.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so walk names it and measures nothing; the entrance is never unresolved."
+    },
+    {
+      "test": "t6",
+      "verdict": "fail",
+      "code": "supported.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so supported names it and measures nothing."
+    },
+    {
+      "test": "t7",
+      "verdict": "fail",
+      "code": "fall.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so fall names it and measures nothing."
+    },
+    {
+      "test": "t8",
+      "verdict": "fail",
+      "code": "depth.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so depth names it and measures nothing."
+    },
+    {
+      "test": "t9",
+      "verdict": "fail",
+      "code": "distance.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so distance names it and measures nothing."
+    },
+    {
+      "test": "t10",
+      "verdict": "fail",
+      "code": "clear_height.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so clear_height names it and measures nothing."
+    },
+    {
+      "test": "t11",
+      "verdict": "fail",
+      "code": "protected_way_out.unresolved",
+      "subjects": [
+        "ground.ghost"
+      ],
+      "note": "The house has no room ground.ghost, so protected_way_out names it and measures nothing."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t1",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t2",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t3",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t4",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t5",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t6",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t7",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t8",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t9",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t10",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    },
+    {
+      "verdict": "fail",
+      "code": "test.unresolved",
+      "subjects": [
+        "t11",
+        "ground.ghost"
+      ],
+      "note": "The structural finding on the arrangement alone: the test and the name that does not resolve."
+    }
+  ],
+  "source": "Written for the conformance set (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
+}

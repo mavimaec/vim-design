@@ -1,0 +1,649 @@
+{
+  "format": "0.1",
+  "name": "under-flight-house",
+  "description": "A store under the flight: its outline lies inside the plan of the stair's room (x 7700-9200 of x 6200-9200), at the flight's high end, entered from the stair's room. Nothing is open below the flight, so the store is a room of its own, but only as high as the flight's underside over it. The ground storey stands on a plinth, elevation 450 mm (the upper storey 3450), so a clear height read as an absolute height fails. The stair stands along the south edge.",
+  "arrangement": {
+    "format": "0.1",
+    "version": 0,
+    "site": {
+      "country": "UA",
+      "street": "south",
+      "septic": "east"
+    },
+    "storeys": [
+      {
+        "name": "ground",
+        "plan": {
+          "kind": "split",
+          "order": "west_to_east",
+          "parts": [
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "living",
+                    "name": "living",
+                    "target_mm2": 30000000
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "hall",
+                    "name": "hall"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "stair",
+                  "ref": "stair"
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "store",
+                    "name": "under_stair",
+                    "target_mm2": 4000000,
+                    "under_flight": "stair"
+                  }
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "kitchen",
+                    "name": "kitchen",
+                    "target_mm2": 5000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "upper",
+        "plan": {
+          "kind": "split",
+          "order": "west_to_east",
+          "parts": [
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_2",
+                    "target_mm2": 30000000
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "landing",
+                    "name": "landing"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "stair",
+                  "ref": "stair"
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_1",
+                    "target_mm2": 9000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "stairs": [
+      {
+        "name": "stair",
+        "foot": "ground.hall",
+        "head": "upper.landing",
+        "side": "south"
+      }
+    ],
+    "relations": [
+      {
+        "kind": "entrance",
+        "subjects": [
+          "ground.hall"
+        ],
+        "side": "site.street"
+      },
+      {
+        "kind": "opens_into",
+        "subjects": [
+          "stair",
+          "ground.under_stair"
+        ]
+      },
+      {
+        "kind": "faces",
+        "subjects": [
+          "ground.living"
+        ],
+        "side": "south"
+      }
+    ],
+    "tests": [
+      {
+        "id": "t1",
+        "function": "reachable",
+        "subjects": [
+          "entrance",
+          "all_rooms"
+        ]
+      },
+      {
+        "id": "t2",
+        "function": "area",
+        "subjects": [
+          "ground.under_stair"
+        ],
+        "op": ">=",
+        "limit": 3000000
+      },
+      {
+        "id": "t3",
+        "function": "width",
+        "subjects": [
+          "ground.under_stair"
+        ],
+        "op": ">=",
+        "limit": 1800
+      },
+      {
+        "id": "t4",
+        "function": "walk",
+        "subjects": [
+          "entrance",
+          "ground.under_stair"
+        ],
+        "op": "<=",
+        "limit": 8000
+      },
+      {
+        "id": "t5",
+        "function": "clear_height",
+        "subjects": [
+          "ground.under_stair"
+        ],
+        "op": ">=",
+        "limit": 2000
+      },
+      {
+        "id": "t6",
+        "function": "clear_height",
+        "subjects": [
+          "ground.under_stair"
+        ],
+        "op": ">=",
+        "limit": 2200
+      }
+    ]
+  },
+  "geometry": {
+    "storeys": [
+      {
+        "name": "ground",
+        "elevation_mm": 450,
+        "height_mm": 2700,
+        "rooms": [
+          {
+            "name": "living",
+            "kind": "living",
+            "outline": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 6000
+              },
+              {
+                "x": 0,
+                "y": 6000
+              }
+            ]
+          },
+          {
+            "name": "hall",
+            "kind": "hall",
+            "outline": [
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 6000
+              },
+              {
+                "x": 5000,
+                "y": 6000
+              }
+            ]
+          },
+          {
+            "name": "stair",
+            "kind": "stair",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 6200,
+                "y": 3000
+              }
+            ]
+          },
+          {
+            "name": "under_stair",
+            "kind": "store",
+            "outline": [
+              {
+                "x": 7700,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 7700,
+                "y": 3000
+              }
+            ],
+            "ceiling_mm": 2100
+          },
+          {
+            "name": "kitchen",
+            "kind": "kitchen",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 6000
+              },
+              {
+                "x": 6200,
+                "y": 6000
+              }
+            ]
+          }
+        ],
+        "openings": [
+          {
+            "id": "entrance",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "outside"
+            ],
+            "at": {
+              "x": 5600,
+              "y": 0
+            },
+            "width_mm": 1000,
+            "faces": "south"
+          },
+          {
+            "id": "d_living",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.living"
+            ],
+            "at": {
+              "x": 5000,
+              "y": 3000
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "foot",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.stair"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 1500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_under",
+            "kind": "door",
+            "between": [
+              "ground.stair",
+              "ground.under_stair"
+            ],
+            "at": {
+              "x": 7700,
+              "y": 1500
+            },
+            "width_mm": 700
+          },
+          {
+            "id": "d_kitchen",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.kitchen"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 4500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "w_living",
+            "kind": "window",
+            "between": [
+              "ground.living"
+            ],
+            "at": {
+              "x": 2500,
+              "y": 0
+            },
+            "width_mm": 2000,
+            "faces": "south"
+          }
+        ]
+      },
+      {
+        "name": "upper",
+        "elevation_mm": 3450,
+        "height_mm": 2700,
+        "rooms": [
+          {
+            "name": "bed_2",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 5000,
+                "y": 6000
+              },
+              {
+                "x": 0,
+                "y": 6000
+              }
+            ]
+          },
+          {
+            "name": "landing",
+            "kind": "landing",
+            "outline": [
+              {
+                "x": 5000,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 6200,
+                "y": 6000
+              },
+              {
+                "x": 5000,
+                "y": 6000
+              }
+            ]
+          },
+          {
+            "name": "stair",
+            "kind": "stair_well",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 0
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 6200,
+                "y": 3000
+              }
+            ]
+          },
+          {
+            "name": "bed_1",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 6200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 3000
+              },
+              {
+                "x": 9200,
+                "y": 6000
+              },
+              {
+                "x": 6200,
+                "y": 6000
+              }
+            ]
+          }
+        ],
+        "openings": [
+          {
+            "id": "head",
+            "kind": "gap",
+            "between": [
+              "upper.stair",
+              "upper.landing"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 1500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bed_1",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bed_1"
+            ],
+            "at": {
+              "x": 6200,
+              "y": 4500
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bed_2",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bed_2"
+            ],
+            "at": {
+              "x": 5000,
+              "y": 3000
+            },
+            "width_mm": 900
+          }
+        ]
+      }
+    ],
+    "stairs": [
+      {
+        "name": "stair",
+        "shape": "straight",
+        "open": false,
+        "foot_opening": "foot",
+        "head_opening": "head",
+        "walk_mm": 5200
+      }
+    ]
+  },
+  "expected": [
+    {
+      "test": "t1",
+      "verdict": "pass",
+      "code": "reachable.met",
+      "subjects": [
+        "ground.hall",
+        "ground.kitchen",
+        "ground.living",
+        "ground.stair",
+        "ground.under_stair",
+        "upper.bed_1",
+        "upper.bed_2",
+        "upper.landing",
+        "upper.stair"
+      ]
+    },
+    {
+      "test": "t2",
+      "verdict": "pass",
+      "code": "area.met",
+      "subjects": [
+        "ground.under_stair"
+      ],
+      "measured": 4500000,
+      "tolerance": 0
+    },
+    {
+      "test": "t3",
+      "verdict": "fail",
+      "code": "width.missed",
+      "subjects": [
+        "ground.under_stair"
+      ],
+      "measured": 1500,
+      "tolerance": 0
+    },
+    {
+      "test": "t4",
+      "verdict": "pass",
+      "code": "walk.met",
+      "subjects": [
+        "ground.under_stair"
+      ],
+      "measured": 3116,
+      "tolerance": 500,
+      "note": "The store is entered from the stair's room, from under the flight's lower end. Entrance (5600, 0) to the foot (6200, 1500): sqrt(600^2 + 1500^2) = 1615.5; foot to d_under (7700, 1500) through ground.stair: 1500. Sum 3115.5, rounded to 3116."
+    },
+    {
+      "test": "t5",
+      "verdict": "pass",
+      "code": "clear_height.met",
+      "subjects": [
+        "ground.under_stair"
+      ],
+      "measured": 2100,
+      "tolerance": 0,
+      "note": "The store is under the flight (under_flight: stair) and nothing is open below the flight, so its height is the flight's underside over its lower edge, ceiling_mm 2100, not the storey's 2700. 2100 >= 2000. The house states ceiling_mm. The ground storey's elevation is 450, so ceiling_mm is relative to the storey's own floor: read as an absolute height it would be 2100 - 450 = 1650 and fail."
+    },
+    {
+      "test": "t6",
+      "verdict": "fail",
+      "code": "clear_height.missed",
+      "subjects": [
+        "ground.under_stair"
+      ],
+      "measured": 2100,
+      "tolerance": 0,
+      "note": "The same store against 2200: the flight's underside at 2100 does not clear it. Derived by hand."
+    },
+    {
+      "verdict": "pass",
+      "code": "stair_side.met",
+      "subjects": [
+        "stair"
+      ],
+      "note": "The stair declares side south. House frame: x grows east, y grows north, so south is the minimum y. Its room, ground.stair, spans y 0-3000; the storey's rooms span y 0-6000, so its minimum y 0 equals the storey's minimum y 0 and it reaches the south edge (it would not reach the north edge, y 6000). Derived by hand."
+    }
+  ],
+  "source": "Written for the conformance set (space under a flight, the spelling under_flight is this house's): the store inside the flight's plan, clear height under the flight; expected derived by hand. Ground elevation 450 and upper 3450 (differences unchanged); stair side south."
+}

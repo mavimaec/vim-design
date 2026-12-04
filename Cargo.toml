@@ -4,6 +4,7 @@ members = [
     "crates/vim-design-lib",
     "crates/vim-design-ffi",
     "crates/vim-design-web",
+    "crates/vim-design-arrangement",
     "crates/vim-design-test",
 ]
 

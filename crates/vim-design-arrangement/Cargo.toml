@@ -1,0 +1,18 @@
+[package]
+name = "vim-design-arrangement"
+description = "TERRA's arrangement record (format 0.1) and its checks, with the shared conformance houses."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints.clippy]
+# The same "never crash" contract as vim-design-lib (docs/ARCHITECTURE.md §8).
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
