@@ -610,5 +610,5 @@
       "note": "distance is on the format's closed list but has no check in 0.1, so a checker answers unsupported with the subjects sorted."
     }
   ],
-  "source": "New for #745 (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
+  "source": "Written for the conformance set (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
 }

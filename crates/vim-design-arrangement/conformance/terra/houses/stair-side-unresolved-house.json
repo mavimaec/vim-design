@@ -591,5 +591,5 @@
       "note": "The stair declares side north, but the geometry's stairs list only one named flight; no geometry stair is named stair, so no room can be found to ask and the checker answers unresolved. Derived by hand."
     }
   ],
-  "source": "New for #744 review round 2; expected derived by hand."
+  "source": "Written for the conformance set; expected derived by hand."
 }

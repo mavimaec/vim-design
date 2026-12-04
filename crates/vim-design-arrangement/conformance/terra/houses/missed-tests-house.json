@@ -619,5 +619,5 @@
       "note": "From the entrance at (5600, 0) to d_kitchen at (6200, 1500) is sqrt(600^2 + 1500^2) = 1616 mm, over the 1000 limit; derived by hand, tolerance 500 mm."
     }
   ],
-  "source": "New for #745 (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
+  "source": "Written for the conformance set (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
 }

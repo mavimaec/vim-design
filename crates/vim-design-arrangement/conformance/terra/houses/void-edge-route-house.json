@@ -767,5 +767,5 @@
       "note": "The stair declares side east. Its room, ground.stair, spans x 6200-9200; the storey's rooms span x 0-9200, so it reaches the east edge. Derived by hand."
     }
   ],
-  "source": "New for #744 review round 1 (format 0.1 \u00a78 item 7, protected way out, the half the other two houses do not show: a route that avoids the edge); expected derived by hand from the README conventions."
+  "source": "Written for the conformance set (format 0.1 \u00a78 item 7, protected way out, the half the other two houses do not show: a route that avoids the edge); expected derived by hand from the README conventions."
 }

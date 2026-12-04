@@ -84,7 +84,7 @@ fn disagreements(house: &TestHouse, got: &[Diagnostic]) -> Vec<String> {
 #[test]
 fn the_conformance_set_is_there() {
     assert!(
-        house_files().len() >= 18,
+        house_files().len() >= 22,
         "the houses copied from TERRA are missing"
     );
 }

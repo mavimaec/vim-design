@@ -605,7 +605,7 @@
       "subjects": [
         "ground.living"
       ],
-      "note": "fall is on the format's closed list but this card gives it no check (it is a site check), so a checker answers unsupported with the subjects sorted."
+      "note": "fall is on the format's closed list but 0.1 gives it no check (it is a site check), so a checker answers unsupported with the subjects sorted."
     },
     {
       "test": "t3",
@@ -634,5 +634,5 @@
       "note": "The stair declares side west. Its room, ground.stair, spans x 6200-9200 and the storey's rooms span x 0-9200, so it does not reach the west edge. Derived by hand."
     }
   ],
-  "source": "New for #744 review round 1 (the diagnostics .unsupported and .unresolved, and a stair on the wrong side); expected derived by hand."
+  "source": "Written for the conformance set (the diagnostics .unsupported and .unresolved, and a stair on the wrong side); expected derived by hand."
 }

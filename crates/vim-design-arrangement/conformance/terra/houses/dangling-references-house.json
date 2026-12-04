@@ -658,5 +658,5 @@
       "note": "The near relation names ground.ghost, which does not resolve."
     }
   ],
-  "source": "New for #745 (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
+  "source": "Written for the conformance set (a house for every arrangement checker code); expected derived by hand from the geometry, and the stair has no side so no stair_side entry."
 }

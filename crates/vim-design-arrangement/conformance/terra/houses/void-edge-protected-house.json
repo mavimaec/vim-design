@@ -619,5 +619,5 @@
       "tolerance": 0
     }
   ],
-  "source": "New for #744 (format 0.1 \u00a78 item 7, protected way out); expected derived by hand from the rule as #744 states it."
+  "source": "Written for the conformance set (format 0.1 \u00a78 item 7, protected way out); expected derived by hand from the rule as the format states it."
 }
