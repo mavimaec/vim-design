@@ -102,3 +102,8 @@ pub mod vocabulary;
 pub use check::{Diagnostic, Verdict, diagnostics, run_test, run_tests, stair_sides, structure};
 pub use house::{Expected, Geometry, TestHouse};
 pub use record::Arrangement;
+
+/// The README's Rust snippet, compiled and run as a doctest.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
