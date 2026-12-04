@@ -104,16 +104,12 @@ implementations are made to pass it, and neither one is the other's reference: w
 (derived by hand from its geometry) decides, and a house is never edited to fit a checker.
 `tests/conformance.rs` runs the rule; `conformance_house -- all` shows it house by house.
 
-## Next to vim-design's own model (an open question)
+## Next: the vim-design adapter
 
-The geometry model here is a stand-in, the smallest set of facts the checks read. vim-design's document
-already has most of them: a `Level` is a storey (`elevation_m`, `is_building_story`), a `Room` on the
-level's plane is a room outline, and a `RoomLayout`'s `RoomOpening`s (door, window; edge, offset, width)
-are the openings. A one-way adapter from a vim-design document to `house::Geometry` (metres to mm,
-edge-anchored openings to points) would let these checks run on a model drawn in the app, with the
-arrangement kept beside the document rather than in it. What has no counterpart yet: a room's kind
-(`bedroom`, `hall`), stairs (parked in AUTHORING §6 as multi-level elements), and voids over a room below.
-Is that the direction you would take, and where should the kinds and the stair live?
+The geometry model here is a stand-in, the smallest set of facts the checks read. The next PR runs these
+checks on a vim-design document: a one-way adapter reads its levels, rooms and openings into
+`house::Geometry`. Room kinds and stairs, which vim-design has no counterpart for yet, move into vim-design
+itself, so the whole verifiable text definition of a building lives there.
 
 ## Units and scope
 
