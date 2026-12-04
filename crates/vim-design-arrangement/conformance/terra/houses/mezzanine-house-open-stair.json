@@ -1,0 +1,1042 @@
+{
+  "format": "0.1",
+  "name": "mezzanine-house-open-stair",
+  "description": "Example 3, variant B: the stair rises open inside the double-height living room, a straight flight to the mezzanine.",
+  "arrangement": {
+    "format": "0.1",
+    "version": 0,
+    "site": {
+      "country": "UA",
+      "street": "south",
+      "septic": "east"
+    },
+    "storeys": [
+      {
+        "name": "ground",
+        "plan": {
+          "kind": "split",
+          "order": "west_to_east",
+          "parts": [
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "split",
+                  "order": "west_to_east",
+                  "parts": [
+                    {
+                      "kind": "stair",
+                      "ref": "stair"
+                    },
+                    {
+                      "kind": "room",
+                      "room": {
+                        "kind": "living",
+                        "name": "living",
+                        "target_mm2": 24000000
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "dining",
+                    "name": "dining",
+                    "target_mm2": 17000000
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "hall",
+                    "name": "hall"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_1",
+                    "target_mm2": 12000000
+                  }
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bath",
+                    "name": "bath",
+                    "target_mm2": 6000000
+                  }
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "kitchen",
+                    "name": "kitchen",
+                    "target_mm2": 12000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "upper",
+        "plan": {
+          "kind": "split",
+          "order": "west_to_east",
+          "parts": [
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "split",
+                  "order": "west_to_east",
+                  "parts": [
+                    {
+                      "kind": "stair",
+                      "ref": "stair"
+                    },
+                    {
+                      "kind": "open_below",
+                      "ref": "ground.living"
+                    }
+                  ]
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "mezzanine",
+                    "name": "mezzanine",
+                    "target_mm2": 17000000
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "landing",
+                    "name": "landing"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "split",
+              "order": "south_to_north",
+              "parts": [
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_2",
+                    "target_mm2": 12000000
+                  }
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bath",
+                    "name": "bath_2",
+                    "target_mm2": 6000000
+                  }
+                },
+                {
+                  "kind": "room",
+                  "room": {
+                    "kind": "bedroom",
+                    "name": "bed_3",
+                    "target_mm2": 12000000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "stairs": [
+      {
+        "name": "stair",
+        "foot": "ground.living",
+        "head": "upper.mezzanine"
+      }
+    ],
+    "relations": [
+      {
+        "kind": "entrance",
+        "subjects": [
+          "ground.hall"
+        ],
+        "side": "site.street"
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "ground.living",
+          "ground.dining"
+        ]
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "ground.living",
+          "stair"
+        ]
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "upper.mezzanine",
+          "stair"
+        ]
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "upper.mezzanine",
+          "ground.living"
+        ]
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "upper.landing",
+          "ground.living"
+        ]
+      },
+      {
+        "kind": "open_to",
+        "subjects": [
+          "upper.mezzanine",
+          "upper.landing"
+        ]
+      },
+      {
+        "kind": "faces",
+        "subjects": [
+          "ground.living"
+        ],
+        "side": "south"
+      },
+      {
+        "kind": "faces",
+        "subjects": [
+          "ground.bed_1",
+          "upper.bed_2",
+          "upper.bed_3"
+        ],
+        "side": "east"
+      },
+      {
+        "kind": "shares_wet_wall",
+        "subjects": [
+          "ground.kitchen",
+          "ground.bath"
+        ]
+      },
+      {
+        "kind": "near",
+        "subjects": [
+          "ground.bath"
+        ],
+        "side": "site.septic"
+      },
+      {
+        "kind": "over",
+        "subjects": [
+          "upper.mezzanine",
+          "ground.dining"
+        ]
+      },
+      {
+        "kind": "over",
+        "subjects": [
+          "upper.bath_2",
+          "ground.bath"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "id": "t1",
+        "function": "reachable",
+        "subjects": [
+          "entrance",
+          "all_rooms"
+        ]
+      },
+      {
+        "id": "t2",
+        "function": "fits",
+        "subjects": [
+          "upper.bed_2"
+        ],
+        "item": {
+          "name": "bed",
+          "width_mm": 1600,
+          "length_mm": 2000
+        }
+      },
+      {
+        "id": "t3",
+        "function": "area",
+        "subjects": [
+          "upper.mezzanine"
+        ],
+        "op": ">=",
+        "limit": 11000000
+      },
+      {
+        "id": "t4",
+        "function": "width",
+        "subjects": [
+          "ground.dining"
+        ],
+        "op": ">=",
+        "limit": 2700
+      },
+      {
+        "id": "t5",
+        "function": "clear_height",
+        "subjects": [
+          "ground.living"
+        ],
+        "op": ">=",
+        "limit": 5000
+      },
+      {
+        "id": "t6",
+        "function": "width",
+        "subjects": [
+          "ground.hall"
+        ],
+        "op": ">=",
+        "limit": 1100
+      },
+      {
+        "id": "t7",
+        "function": "width",
+        "subjects": [
+          "upper.landing"
+        ],
+        "op": ">=",
+        "limit": 1100
+      },
+      {
+        "id": "t8",
+        "function": "windows_face",
+        "subjects": [
+          "ground.living"
+        ],
+        "side": "south"
+      },
+      {
+        "id": "t9",
+        "function": "walk",
+        "subjects": [
+          "entrance",
+          "ground.kitchen"
+        ],
+        "op": "<=",
+        "limit": 8000
+      },
+      {
+        "id": "t10",
+        "function": "walk",
+        "subjects": [
+          "entrance",
+          "upper.mezzanine"
+        ],
+        "op": "<=",
+        "limit": 20000
+      },
+      {
+        "id": "t11",
+        "function": "supported",
+        "subjects": [
+          "upper"
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "storeys": [
+      {
+        "name": "ground",
+        "elevation_mm": 0,
+        "height_mm": 2700,
+        "rooms": [
+          {
+            "name": "stair",
+            "kind": "stair",
+            "outline": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1300,
+                "y": 0
+              },
+              {
+                "x": 1300,
+                "y": 4000
+              },
+              {
+                "x": 0,
+                "y": 4000
+              }
+            ]
+          },
+          {
+            "name": "living",
+            "kind": "living",
+            "outline": [
+              {
+                "x": 1300,
+                "y": 0
+              },
+              {
+                "x": 6000,
+                "y": 0
+              },
+              {
+                "x": 6000,
+                "y": 4000
+              },
+              {
+                "x": 1300,
+                "y": 4000
+              }
+            ]
+          },
+          {
+            "name": "dining",
+            "kind": "dining",
+            "outline": [
+              {
+                "x": 0,
+                "y": 4000
+              },
+              {
+                "x": 6000,
+                "y": 4000
+              },
+              {
+                "x": 6000,
+                "y": 6800
+              },
+              {
+                "x": 0,
+                "y": 6800
+              }
+            ]
+          },
+          {
+            "name": "hall",
+            "kind": "hall",
+            "outline": [
+              {
+                "x": 6000,
+                "y": 0
+              },
+              {
+                "x": 7200,
+                "y": 0
+              },
+              {
+                "x": 7200,
+                "y": 6800
+              },
+              {
+                "x": 6000,
+                "y": 6800
+              }
+            ]
+          },
+          {
+            "name": "bed_1",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 7200,
+                "y": 0
+              },
+              {
+                "x": 11700,
+                "y": 0
+              },
+              {
+                "x": 11700,
+                "y": 2700
+              },
+              {
+                "x": 7200,
+                "y": 2700
+              }
+            ]
+          },
+          {
+            "name": "bath",
+            "kind": "bath",
+            "outline": [
+              {
+                "x": 7200,
+                "y": 2700
+              },
+              {
+                "x": 11700,
+                "y": 2700
+              },
+              {
+                "x": 11700,
+                "y": 4100
+              },
+              {
+                "x": 7200,
+                "y": 4100
+              }
+            ]
+          },
+          {
+            "name": "kitchen",
+            "kind": "kitchen",
+            "outline": [
+              {
+                "x": 7200,
+                "y": 4100
+              },
+              {
+                "x": 11700,
+                "y": 4100
+              },
+              {
+                "x": 11700,
+                "y": 6800
+              },
+              {
+                "x": 7200,
+                "y": 6800
+              }
+            ]
+          }
+        ],
+        "openings": [
+          {
+            "id": "entrance",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "outside"
+            ],
+            "at": {
+              "x": 6600,
+              "y": 0
+            },
+            "width_mm": 1000,
+            "faces": "south"
+          },
+          {
+            "id": "d_living",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.living"
+            ],
+            "at": {
+              "x": 6000,
+              "y": 2000
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bed_1",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.bed_1"
+            ],
+            "at": {
+              "x": 7200,
+              "y": 1300
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bath",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.bath"
+            ],
+            "at": {
+              "x": 7200,
+              "y": 3400
+            },
+            "width_mm": 800
+          },
+          {
+            "id": "d_kitchen",
+            "kind": "door",
+            "between": [
+              "ground.hall",
+              "ground.kitchen"
+            ],
+            "at": {
+              "x": 7200,
+              "y": 4300
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "g_living_dining",
+            "kind": "gap",
+            "between": [
+              "ground.living",
+              "ground.dining"
+            ],
+            "at": {
+              "x": 3600,
+              "y": 4000
+            },
+            "width_mm": 3000
+          },
+          {
+            "id": "foot",
+            "kind": "gap",
+            "between": [
+              "ground.living",
+              "ground.stair"
+            ],
+            "at": {
+              "x": 1300,
+              "y": 1000
+            },
+            "width_mm": 1000
+          },
+          {
+            "id": "w_living",
+            "kind": "window",
+            "between": [
+              "ground.living"
+            ],
+            "at": {
+              "x": 3600,
+              "y": 0
+            },
+            "width_mm": 2000,
+            "faces": "south"
+          }
+        ]
+      },
+      {
+        "name": "upper",
+        "elevation_mm": 3000,
+        "height_mm": 2700,
+        "rooms": [
+          {
+            "name": "stair",
+            "kind": "stair_well",
+            "outline": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1300,
+                "y": 0
+              },
+              {
+                "x": 1300,
+                "y": 4000
+              },
+              {
+                "x": 0,
+                "y": 4000
+              }
+            ]
+          },
+          {
+            "name": "mezzanine",
+            "kind": "mezzanine",
+            "outline": [
+              {
+                "x": 0,
+                "y": 4000
+              },
+              {
+                "x": 6000,
+                "y": 4000
+              },
+              {
+                "x": 6000,
+                "y": 6800
+              },
+              {
+                "x": 0,
+                "y": 6800
+              }
+            ]
+          },
+          {
+            "name": "landing",
+            "kind": "landing",
+            "outline": [
+              {
+                "x": 6000,
+                "y": 0
+              },
+              {
+                "x": 7200,
+                "y": 0
+              },
+              {
+                "x": 7200,
+                "y": 6800
+              },
+              {
+                "x": 6000,
+                "y": 6800
+              }
+            ]
+          },
+          {
+            "name": "bed_2",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 7200,
+                "y": 0
+              },
+              {
+                "x": 11700,
+                "y": 0
+              },
+              {
+                "x": 11700,
+                "y": 2700
+              },
+              {
+                "x": 7200,
+                "y": 2700
+              }
+            ]
+          },
+          {
+            "name": "bath_2",
+            "kind": "bath",
+            "outline": [
+              {
+                "x": 7200,
+                "y": 2700
+              },
+              {
+                "x": 11700,
+                "y": 2700
+              },
+              {
+                "x": 11700,
+                "y": 4100
+              },
+              {
+                "x": 7200,
+                "y": 4100
+              }
+            ]
+          },
+          {
+            "name": "bed_3",
+            "kind": "bedroom",
+            "outline": [
+              {
+                "x": 7200,
+                "y": 4100
+              },
+              {
+                "x": 11700,
+                "y": 4100
+              },
+              {
+                "x": 11700,
+                "y": 6800
+              },
+              {
+                "x": 7200,
+                "y": 6800
+              }
+            ]
+          }
+        ],
+        "voids": [
+          {
+            "open_below": "ground.living",
+            "outline": [
+              {
+                "x": 1300,
+                "y": 0
+              },
+              {
+                "x": 6000,
+                "y": 0
+              },
+              {
+                "x": 6000,
+                "y": 4000
+              },
+              {
+                "x": 1300,
+                "y": 4000
+              }
+            ]
+          }
+        ],
+        "openings": [
+          {
+            "id": "head",
+            "kind": "gap",
+            "between": [
+              "upper.stair",
+              "upper.mezzanine"
+            ],
+            "at": {
+              "x": 650,
+              "y": 4000
+            },
+            "width_mm": 1000
+          },
+          {
+            "id": "g_mezz_landing",
+            "kind": "gap",
+            "between": [
+              "upper.mezzanine",
+              "upper.landing"
+            ],
+            "at": {
+              "x": 6000,
+              "y": 5400
+            },
+            "width_mm": 2600
+          },
+          {
+            "id": "g_landing_void",
+            "kind": "gap",
+            "between": [
+              "upper.landing"
+            ],
+            "at": {
+              "x": 6000,
+              "y": 2000
+            },
+            "width_mm": 4000
+          },
+          {
+            "id": "d_bed_2",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bed_2"
+            ],
+            "at": {
+              "x": 7200,
+              "y": 1300
+            },
+            "width_mm": 900
+          },
+          {
+            "id": "d_bath_2",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bath_2"
+            ],
+            "at": {
+              "x": 7200,
+              "y": 3400
+            },
+            "width_mm": 800
+          },
+          {
+            "id": "d_bed_3",
+            "kind": "door",
+            "between": [
+              "upper.landing",
+              "upper.bed_3"
+            ],
+            "at": {
+              "x": 7200,
+              "y": 4900
+            },
+            "width_mm": 900
+          }
+        ]
+      }
+    ],
+    "stairs": [
+      {
+        "name": "stair",
+        "shape": "straight",
+        "open": true,
+        "foot_opening": "foot",
+        "head_opening": "head",
+        "walk_mm": 5200
+      }
+    ],
+    "beams": [
+      {
+        "name": "beam_mezzanine",
+        "storey": "ground",
+        "from": {
+          "x": 0,
+          "y": 4000
+        },
+        "to": {
+          "x": 6000,
+          "y": 4000
+        }
+      }
+    ]
+  },
+  "expected": [
+    {
+      "test": "t1",
+      "verdict": "pass",
+      "code": "reachable.met",
+      "subjects": [
+        "ground.bath",
+        "ground.bed_1",
+        "ground.dining",
+        "ground.hall",
+        "ground.kitchen",
+        "ground.living",
+        "ground.stair",
+        "upper.bath_2",
+        "upper.bed_2",
+        "upper.bed_3",
+        "upper.landing",
+        "upper.mezzanine",
+        "upper.stair"
+      ]
+    },
+    {
+      "test": "t2",
+      "verdict": "pass",
+      "code": "fits.met",
+      "subjects": [
+        "upper.bed_2"
+      ]
+    },
+    {
+      "test": "t3",
+      "verdict": "pass",
+      "code": "area.met",
+      "subjects": [
+        "upper.mezzanine"
+      ],
+      "measured": 16800000,
+      "tolerance": 0
+    },
+    {
+      "test": "t4",
+      "verdict": "pass",
+      "code": "width.met",
+      "subjects": [
+        "ground.dining"
+      ],
+      "measured": 2800,
+      "tolerance": 0
+    },
+    {
+      "test": "t5",
+      "verdict": "pass",
+      "code": "clear_height.met",
+      "subjects": [
+        "ground.living"
+      ],
+      "measured": 5700,
+      "tolerance": 0,
+      "note": "Clear height is the upper storey's elevation plus its height, less the room's storey elevation, where a void above the room is open to it; derived by hand."
+    },
+    {
+      "test": "t6",
+      "verdict": "pass",
+      "code": "width.met",
+      "subjects": [
+        "ground.hall"
+      ],
+      "measured": 1200,
+      "tolerance": 0
+    },
+    {
+      "test": "t7",
+      "verdict": "pass",
+      "code": "width.met",
+      "subjects": [
+        "upper.landing"
+      ],
+      "measured": 1200,
+      "tolerance": 0
+    },
+    {
+      "test": "t8",
+      "verdict": "pass",
+      "code": "windows_face.met",
+      "subjects": [
+        "ground.living"
+      ]
+    },
+    {
+      "test": "t9",
+      "verdict": "pass",
+      "code": "walk.met",
+      "subjects": [
+        "ground.kitchen"
+      ],
+      "measured": 4342,
+      "tolerance": 500,
+      "note": "Walk is the shortest route over opening points from the entrance to the target room's nearest entry opening, the stair at its walk length (README, measured conventions); derived by hand, tolerance 500 mm."
+    },
+    {
+      "test": "t10",
+      "verdict": "pass",
+      "code": "walk.met",
+      "subjects": [
+        "upper.mezzanine"
+      ],
+      "measured": 12093,
+      "tolerance": 500,
+      "note": "Walk is the shortest route over opening points from the entrance to the target room's nearest entry opening, the stair at its walk length (README, measured conventions); derived by hand, tolerance 500 mm."
+    },
+    {
+      "test": "t11",
+      "verdict": "pass",
+      "code": "supported.met",
+      "subjects": [
+        "upper"
+      ],
+      "note": "Every beam the house lists carries the edge of the storey above; no rule beyond that is decided yet, so pass is by construction."
+    }
+  ],
+  "source": "format 0.1 Example 3 variant B; every expected result derived by hand under the README conventions."
+}
