@@ -195,3 +195,17 @@ fn the_named_constructors_set_only_their_own_members() {
         Some("s".to_owned())
     );
 }
+
+#[test]
+fn at_most_facing_and_ceiling_set_their_own_members() {
+    let walk = Test::new("t", "walk", ["ground.hall", "ground.bath"]).at_most(10_000);
+    assert_eq!(walk.op.as_deref(), Some("<="));
+    assert_eq!(walk.limit, Some(10_000));
+
+    let sun = Test::new("t", "windows_face", ["ground.living"]).facing("south");
+    assert_eq!(sun.side.as_deref(), Some("south"));
+    assert_eq!((sun.op, sun.limit), (None, None));
+
+    let under = Room::rect("store", "storage", (0, 0), (1000, 2000)).ceiling(1400);
+    assert_eq!(under.ceiling_mm, Some(1400));
+}

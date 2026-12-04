@@ -80,9 +80,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let wanted = args.next().unwrap_or_else(|| "builtin".to_owned());
     let out = PathBuf::from(args.next().unwrap_or_else(|| "plan.svg".to_owned()));
 
-    let (title, arrangement, geometry) = if wanted == "builtin" {
-        let (a, g) = house_report::house();
-        ("A two-storey house, written in Rust".to_owned(), a, g)
+    let svg = if wanted == "builtin" {
+        builtin()
     } else {
         let path = if wanted.ends_with(".json") {
             PathBuf::from(&wanted)
@@ -92,13 +91,23 @@ fn main() -> Result<(), Box<dyn Error>> {
                 .join(format!("{wanted}.json"))
         };
         let house = TestHouse::from_json(&fs::read_to_string(&path)?)?;
-        (house.name, house.arrangement, house.geometry)
+        render(&house.name, &house.arrangement, &house.geometry)
     };
 
-    let svg = render(&title, &arrangement, &geometry);
     fs::write(&out, svg)?;
     println!("wrote {}", out.display());
     Ok(())
+}
+
+/// The plan of `builtin`, the house of the `house_report` example: the
+/// SVG committed as `docs/two-storey-house.svg`.
+pub fn builtin() -> String {
+    let (arrangement, geometry) = house_report::house();
+    render(
+        "A two-storey house, written in Rust",
+        &arrangement,
+        &geometry,
+    )
 }
 
 /// A failing answer, numbered for the legend.
