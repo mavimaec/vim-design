@@ -5,6 +5,7 @@ members = [
     "crates/vim-design-ffi",
     "crates/vim-design-web",
     "crates/vim-design-test",
+    "crates/vim-design-arrangement",
 ]
 
 [workspace.package]

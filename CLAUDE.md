@@ -23,6 +23,7 @@ never crash, and C++ can call it.
   - `src/author/`: the wasm-only `AuthorApp` behind `www/app.html` (camera, picking, rendering, tools).
   - `src/demo/`: the parametric demo behind `www/index.html`.
   - `www/app.js`, `app.html`, `app.css`: the authoring app's DOM. JS owns the DOM and input decoding, Rust owns the document.
+- `crates/vim-design-arrangement`: TERRA's arrangement record (format 0.1) and its checks, with TERRA's conformance houses in `conformance/terra/`. Integer mm, standalone: it does not use the library's document.
 - `crates/vim-design-test`: integration and regression tests, and the `.vimd` compatibility fixtures in `fixtures/`.
 - `cpp/vim-design-cpp-test`: GoogleTest against the C ABI.
 - `web-test`: Playwright tests. `app-*.spec.js` test the authoring app on a desktop project and an emulated-phone project.
