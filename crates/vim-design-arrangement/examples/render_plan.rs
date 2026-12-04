@@ -11,6 +11,12 @@
 //! other name is a conformance house, or a path to a house file. The
 //! SVG is written by hand (no dependency) and follows the reader's light
 //! or dark mode.
+//!
+//! Every drawn element carries a `data-ref` naming what it draws, so a
+//! page can link the plan to the source that built it: `ground.hall` (a
+//! room, plus `stair:<name>` for a stair's room), `opening:<id>`,
+//! `void:<storey>.<index>`, and `test:<id>` on a failing test's marks
+//! (`check:<code>` for a finding no test asked for).
 
 use std::error::Error;
 use std::fmt::Write as _;
@@ -51,6 +57,7 @@ const STYLE: &str = "
 .arrow{stroke:#1d1d1b;stroke-width:2;fill:none}
 .badge{fill:#b3261e}.badge-text{fill:#ffffff}
 .under{fill-opacity:.72}
+.hit{stroke:transparent;stroke-width:12}
 .halo-room,.halo-fail,.halo-stair,.halo-void{paint-order:stroke;stroke-width:3.5px;stroke-linejoin:round}
 .halo-room{stroke:#ffffff}.halo-fail{stroke:#fde8e6}.halo-stair{stroke:#f1efe9}.halo-void{stroke:#fbfaf7}
 @media (prefers-color-scheme: dark){
@@ -134,6 +141,7 @@ fn render(title: &str, arrangement: &Arrangement, geometry: &Geometry) -> String
     let span_y = (high.y - low.y).max(1) as f64;
     let scale = ((WIDTH - 2.0 * (MARGIN + PAD)) / span_x).min(MAX_PLAN_HEIGHT / span_y);
 
+    let stairs: Vec<&str> = geometry.stairs.iter().map(|s| s.name.as_str()).collect();
     let mut body = String::new();
     let mut y = MARGIN;
     text(&mut body, MARGIN, y + 16.0, 18.0, "ink", 650, title);
@@ -162,7 +170,7 @@ fn render(title: &str, arrangement: &Arrangement, geometry: &Geometry) -> String
             high,
             scale,
         };
-        storey_plan(&mut body, &frame, storey, &failures);
+        storey_plan(&mut body, &frame, storey, &stairs, &failures);
         y += span_y * scale + 2.0 * PAD + 18.0;
     }
 
@@ -206,7 +214,13 @@ impl Frame {
     }
 }
 
-fn storey_plan(out: &mut String, f: &Frame, storey: &GeometryStorey, failures: &[Failure]) {
+fn storey_plan(
+    out: &mut String,
+    f: &Frame,
+    storey: &GeometryStorey,
+    stairs: &[&str],
+    failures: &[Failure],
+) {
     // north mark, top right
     let nx = f.x(f.high.x) + PAD - 12.0;
     let ny = f.y(f.high.y) - PAD + 6.0;
@@ -221,10 +235,11 @@ fn storey_plan(out: &mut String, f: &Frame, storey: &GeometryStorey, failures: &
     );
     text(out, nx - 4.0, ny + 28.0, 10.0, "dim", 600, "N");
 
-    for void in &storey.voids {
+    for (i, void) in storey.voids.iter().enumerate() {
+        let reference = escape(&format!("void:{}.{i}", storey.name));
         let _ = writeln!(
             out,
-            "<polygon class=\"void\" points=\"{}\"/>",
+            "<polygon class=\"void\" data-ref=\"{reference}\" points=\"{}\"/>",
             f.points(&void.outline)
         );
         let (cx, cy) = centre(f, &void.outline);
@@ -235,6 +250,7 @@ fn storey_plan(out: &mut String, f: &Frame, storey: &GeometryStorey, failures: &
         };
         label(
             out,
+            &reference,
             (cx, cy),
             box_px(f, &void.outline),
             &["(void)", what],
@@ -267,13 +283,14 @@ fn storey_plan(out: &mut String, f: &Frame, storey: &GeometryStorey, failures: &
             // under a flight: let the treads show through
             class.push_str(" under");
         }
+        let reference = room_ref(storey, room, stairs);
         let _ = writeln!(
             out,
-            "<polygon class=\"{class}\" points=\"{}\"/>",
+            "<polygon class=\"{class}\" data-ref=\"{reference}\" points=\"{}\"/>",
             f.points(&room.outline)
         );
         if is_stair(room) {
-            treads(out, f, room);
+            treads(out, f, room, &reference);
         }
     }
     for (room, marks) in &marked {
@@ -291,17 +308,38 @@ fn storey_plan(out: &mut String, f: &Frame, storey: &GeometryStorey, failures: &
         let halo = format!("halo-{}", fill(room, marks));
         label(
             out,
+            &room_ref(storey, room, stairs),
             (cx, cy),
             size,
             &[room.name.as_str(), second.as_str()],
             &halo,
         );
-        badges(out, f, room, marks);
+        badges(out, f, room, marks, failures);
     }
 
     for opening in &storey.openings {
         draw_opening(out, f, storey, opening);
     }
+}
+
+/// A room's `data-ref`: its reference, and its stair's for a stair's room.
+fn room_ref(storey: &GeometryStorey, room: &Room, stairs: &[&str]) -> String {
+    let mut reference = format!("{}.{}", storey.name, room.name);
+    if is_stair(room) && stairs.contains(&room.name.as_str()) {
+        let _ = write!(reference, " stair:{}", room.name);
+    }
+    escape(&reference)
+}
+
+/// A failing answer's `data-ref`: its test, or its code when no test
+/// asked for it.
+fn failure_ref(fl: &Failure) -> String {
+    let d = fl.diagnostic;
+    escape(
+        &d.test
+            .as_deref()
+            .map_or_else(|| format!("check:{}", d.code), |id| format!("test:{id}")),
+    )
 }
 
 fn is_stair(room: &Room) -> bool {
@@ -372,7 +410,14 @@ fn centre(f: &Frame, outline: &[Point]) -> (f64, f64) {
 
 /// A two-line label at a room's centre; turned upright when the room is
 /// tall and too narrow for it, and set smaller when it fits neither way.
-fn label(out: &mut String, (cx, cy): (f64, f64), (w, h): (f64, f64), lines: &[&str], halo: &str) {
+fn label(
+    out: &mut String,
+    reference: &str,
+    (cx, cy): (f64, f64),
+    (w, h): (f64, f64),
+    lines: &[&str],
+    halo: &str,
+) {
     let longest = lines.iter().map(|l| l.chars().count()).max().unwrap_or(0) as f64;
     let width_at = |size: f64| longest * size * 0.58;
     let mut size = 12.5;
@@ -389,7 +434,7 @@ fn label(out: &mut String, (cx, cy): (f64, f64), (w, h): (f64, f64), lines: &[&s
     let (first, rest) = lines.split_first().map_or(("", &[][..]), |(a, b)| (*a, b));
     let _ = write!(
         out,
-        "<g{rotate}><text x=\"{cx:.1}\" y=\"{:.1}\" font-size=\"{size}\" font-weight=\"{}\" \
+        "<g data-ref=\"{reference}\"{rotate}><text x=\"{cx:.1}\" y=\"{:.1}\" font-size=\"{size}\" font-weight=\"{}\" \
          text-anchor=\"middle\" class=\"ink {halo}\">{}</text>",
         cy - 2.0,
         if halo == "halo-void" { 500 } else { 650 },
@@ -408,7 +453,7 @@ fn label(out: &mut String, (cx, cy): (f64, f64), (w, h): (f64, f64), lines: &[&s
 }
 
 /// Treads across a stair's room, along its longer side.
-fn treads(out: &mut String, f: &Frame, room: &Room) {
+fn treads(out: &mut String, f: &Frame, room: &Room, reference: &str) {
     let (lo, hi) = geometry::bounds(&room.outline);
     let along_x = hi.x - lo.x >= hi.y - lo.y;
     let steps = 10;
@@ -423,23 +468,28 @@ fn treads(out: &mut String, f: &Frame, room: &Room) {
         };
         let _ = writeln!(
             out,
-            "<line class=\"tread\" x1=\"{x1:.1}\" y1=\"{y1:.1}\" x2=\"{x2:.1}\" y2=\"{y2:.1}\"/>"
+            "<line class=\"tread\" data-ref=\"{reference}\" x1=\"{x1:.1}\" y1=\"{y1:.1}\" x2=\"{x2:.1}\" y2=\"{y2:.1}\"/>"
         );
     }
 }
 
 /// Numbered marks in a room's north-west corner, one per failing answer
 /// that names it.
-fn badges(out: &mut String, f: &Frame, room: &Room, marks: &[usize]) {
+fn badges(out: &mut String, f: &Frame, room: &Room, marks: &[usize], failures: &[Failure]) {
     let (lo, hi) = geometry::bounds(&room.outline);
     let (x0, y0) = (f.x(lo.x) + 11.0, f.y(hi.y) + 11.0);
     for (i, number) in marks.iter().enumerate() {
         let x = x0 + i as f64 * 19.0;
+        let reference = failures
+            .iter()
+            .find(|fl| fl.number == *number)
+            .map(failure_ref)
+            .unwrap_or_default();
         let _ = writeln!(
             out,
-            "<circle class=\"badge\" cx=\"{x:.1}\" cy=\"{y0:.1}\" r=\"8\"/>\
+            "<g data-ref=\"{reference}\"><circle class=\"badge\" cx=\"{x:.1}\" cy=\"{y0:.1}\" r=\"8\"/>\
              <text class=\"badge-text\" x=\"{x:.1}\" y=\"{:.1}\" font-size=\"10.5\" \
-             font-weight=\"700\" text-anchor=\"middle\">{number}</text>",
+             font-weight=\"700\" text-anchor=\"middle\">{number}</text></g>",
             y0 + 3.7
         );
     }
@@ -472,8 +522,15 @@ fn draw_opening(out: &mut String, f: &Frame, storey: &GeometryStorey, o: &Openin
             "<line class=\"{class}\" x1=\"{x1:.1}\" y1=\"{y1:.1}\" x2=\"{x2:.1}\" y2=\"{y2:.1}\"/>"
         )
     };
+    let _ = writeln!(
+        out,
+        "<g data-ref=\"{}\">",
+        escape(&format!("opening:{}", o.id))
+    );
     if o.kind == "window" {
         let _ = writeln!(out, "{}", segment("win"));
+        // a wide transparent stroke over the opening, so it is easy to point at
+        let _ = writeln!(out, "{}</g>", segment("hit"));
         return;
     }
     let _ = writeln!(out, "{}", segment("cut"));
@@ -495,6 +552,7 @@ fn draw_opening(out: &mut String, f: &Frame, storey: &GeometryStorey, o: &Openin
     if o.id == "entrance" {
         entrance(out, f, o);
     }
+    let _ = writeln!(out, "{}</g>", segment("hit"));
 }
 
 fn entrance(out: &mut String, f: &Frame, o: &Opening) {
@@ -567,6 +625,7 @@ fn legend(out: &mut String, mut y: f64, failures: &[Failure]) -> f64 {
     text(out, MARGIN, y + 14.0, 13.0, "ink", 650, "What fails");
     y += 26.0;
     for fl in failures {
+        let _ = writeln!(out, "<g data-ref=\"{}\">", failure_ref(fl));
         let _ = writeln!(
             out,
             "<circle class=\"badge\" cx=\"{:.1}\" cy=\"{:.1}\" r=\"8\"/>\
@@ -583,6 +642,7 @@ fn legend(out: &mut String, mut y: f64, failures: &[Failure]) -> f64 {
             text(out, MARGIN + 24.0, y + 9.0, 12.0, "ink", weight, line);
             y += 16.0;
         }
+        let _ = writeln!(out, "</g>");
         y += 4.0;
     }
     y
